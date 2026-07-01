@@ -1,0 +1,73 @@
+{
+  "name": "coupang-ai-assistant",
+  "version": "1.0.0",
+  "description": "Coupang Intelligent Product Research Assistant",
+  "author": "OpenAI",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/gui/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "cross-env NODE_ENV=development electron .",
+    "crawl": "node index.js",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "@azure/openai": "^2.0.0",
+    "axios": "^1.11.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.6.1",
+    "electron-log": "^5.4.1",
+    "exceljs": "^4.4.0",
+    "fs-extra": "^11.3.0",
+    "openai": "^5.12.2",
+    "playwright": "^1.54.2",
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.coupang.ai.assistant",
+    "productName": "Coupang AI Assistant",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!logs/*",
+      "!output/*",
+      "!dist/*"
+    ],
+    "extraResources": [
+      {
+        "from": "output",
+        "to": "output"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
